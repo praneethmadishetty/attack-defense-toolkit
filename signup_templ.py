@@ -1,14 +1,16 @@
 # signup_templ.py
 from flask import flash, redirect, request
 import pymysql
+import os
 
-# MySQL Database Configuration
-db = pymysql.connect(
-    host='localhost',
-    user='root',
-    password='Pr@neeth@123',
-    database='redbluebox'
-)
+def get_db_connection():
+    return pymysql.connect(
+        host=os.environ.get('DB_HOST', 'localhost'),
+        user=os.environ.get('DB_USER', 'root'),
+        password=os.environ.get('DB_PASSWORD', 'Pr@neeth@123'),
+        database=os.environ.get('DB_NAME', 'redbluebox'),
+        port=int(os.environ.get('DB_PORT', 3306))
+    )
 
 def handle_signup(request):
     username = request.form['username']
@@ -19,11 +21,13 @@ def handle_signup(request):
     if password != confirm_password:
         flash('password_mismatch')
         return redirect('/signup')
-    if '.edu' not in email :
+    if '.edu' not in email:
         flash('not_student')
         return redirect('/signup')
 
+    db = None
     try:
+        db = get_db_connection()
         cursor = db.cursor()
         sql = "INSERT INTO redblueboxmembers (username, email, password) VALUES (%s, %s, %s)"
         cursor.execute(sql, (username, email, password))
@@ -37,3 +41,6 @@ def handle_signup(request):
         print("Database error:", e)
         flash('db_error')
         return redirect('/signup')
+    finally:
+        if db:
+            db.close()

@@ -1,0 +1,6 @@
+Flask
+beautifulsoup4
+scapy
+requests
+pymysql
+python-whois

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>File Integrity Check Tool</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #4cb8ff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #1b1b1b;
+      width: 100%;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(76, 184, 255, 0.4);
+    }
+
+    h2 {
+      margin: 0;
+      color: #4cb8ff;
+      letter-spacing: 1px;
+      text-shadow: 0 0 4px #4cb8ff;
+    }
+
+    main {
+      padding: 2rem;
+      width: 90%;
+      max-width: 700px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    input[type="file"],
+    select {
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #4cb8ff;
+      background-color: #1b1b1b;
+      color: #4cb8ff;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #1a9eff;
+      background-color: #2b2b2b;
+    }
+
+    button {
+      background-color: #4cb8ff;
+      color: #121212;
+      font-weight: bold;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px #4cb8ff66;
+    }
+
+    button:hover {
+      background-color: #1a9eff;
+      box-shadow: 0 0 15px #1a9effaa;
+    }
+
+    pre {
+      background-color: #1b1b1b;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.95rem;
+      max-height: 400px;
+      border: 1px solid #4cb8ff;
+      color: #a4dfff;
+      text-shadow: 0 0 2px #4cb8ff;
+    }
+
+    .message {
+      color: #ccc;
+      font-style: italic;
+      text-align: center;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>File Integrity Check Tool</h2>
+  </header>
+
+  <main>
+    <form method="POST" action="/run_fileintegrity" enctype="multipart/form-data">
+      <input type="file" name="file" required>
+      <select name="algorithm">
+        <option value="sha256" selected>SHA256</option>
+        <option value="sha1">SHA1</option>
+        <option value="md5">MD5</option>
+      </select>
+      <button type="submit">Check Integrity</button>
+    </form>
+
+    {% if result %}
+      <pre>{{ result }}</pre>
+      <form method="post" action="/download_integrity_report">
+        <textarea name="result" style="display:none;">{{ result }}</textarea>
+        <button type="submit">Download Report</button>
+      </form>
+    {% elif result is not none %}
+      <p class="message">✅ File checked. No previous records found.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

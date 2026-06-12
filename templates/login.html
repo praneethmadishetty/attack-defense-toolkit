@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | RedBlueBox</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .logo a {
+      text-decoration: none;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2563eb;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1f2937;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    input {
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      padding: 12px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background-color: #1e40af;
+    }
+    .footer-link {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .footer-link a {
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">
+      <a href="mainpage">RedBlueBox</a>
+    </div>
+    <h2>Login</h2>
+    <form action="/login" method="post">
+      <input type="text" name="username" placeholder="Username or Email" required /><br>
+      <input type="password" name="password" placeholder="Password" required /><br>
+      <button type="submit">Login</button>
+    </form>
+    <div class="footer-link">
+      Don't have an account? <a href="signup">Signup here</a>
+    </div>
+  </div>
+
+ 
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div id="flash-data" data-messages='{{ messages | tojson | safe }}'></div>
+    {% endif %}
+  {% endwith %}
+
+  <script>
+  const flashDiv = document.getElementById('flash-data');
+  if (flashDiv) {
+    const flashedMessages = JSON.parse(flashDiv.getAttribute('data-messages'));
+    if (flashedMessages.includes('signup_success')) {
+      alert("Signup successful! Please log in.");
+    }
+    if (flashedMessages.includes('invalid_login')) {
+      alert("incorrect username or password");
+    }
+    if (flashedMessages.includes('db_error')) {
+      alert("something went wrong. Try again!");
+    }
+  }
+</script>
+</body>
+</html>

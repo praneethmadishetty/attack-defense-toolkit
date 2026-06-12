@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RedBlueBox | Unified Penetration & Defense Toolkit</title>
+  <style>
+    /* General Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #1f2937;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 5px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      background-color: #111827;
+      padding: 10px 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: #ffffffcc;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background-color: #374151;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background-color: #fff;
+      padding: 30px;
+      margin-bottom: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    section h2 {
+      color: #1f2937;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 5px;
+    }
+
+    section ul {
+      margin-top: 10px;
+      padding-left: 20px;
+    }
+
+    section ul li {
+      margin-bottom: 10px;
+    }
+
+    a {
+      color: #2563eb;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #1f2937;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>RedBlueBox</h1>
+    <p>Unified Penetration & Defense Toolkit</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+      <li><a href="login">Login</a></li>
+      <li><a href="signup">Signup</a></li>
+      <li><a href="#help">Help</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <section id="home">
+      <h2>Home</h2>
+      <p>Welcome to <strong>RedBlueBox</strong> – a unified cybersecurity toolkit designed to simulate, detect, and defend against real-world cyber attacks. Whether you're on the offensive (Red Team) or defensive (Blue Team) side of cybersecurity, RedBlueBox brings together essential tools and scripts in one simplified, integrated platform.</p>
+      <p>This project is ideal for students, penetration testers, SOC analysts, and educators in the cybersecurity domain.</p>
+    </section>
+
+    <section id="about">
+      <h2>About Us</h2>
+      <p><strong>RedBlueBox</strong> is a mini project developed by Praneeth, a B.Tech student passionate about cybersecurity. The project was designed to create a bridge between offensive and defensive security practices by offering a virtual lab that includes tools from both sides in a single environment.</p>
+      <p>The idea behind RedBlueBox is to allow learners and professionals to experience attack and defense scenarios in a hands-on way using open-source tools and automation scripts.</p>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <ul>
+        <li><strong>💥 Offensive Tools:</strong>
+          <ul>
+            <li>Network scanning (Nmap, Netdiscover)</li>
+            <li>Vulnerability assessment (Nikto, OpenVAS)</li>
+            <li>Exploitation (Metasploit Framework, custom scripts)</li>
+          </ul>
+        </li>
+        <li><strong>🛡️ Defensive Tools:</strong>
+          <ul>
+            <li>Intrusion Detection System (Snort)</li>
+            <li>Log monitoring (Logwatch, OSSEC)</li>
+            <li>Firewall configuration (UFW/IPTables scripts)</li>
+          </ul>
+        </li>
+        <li><strong>🔁 Simulation:</strong>
+          <ul>
+            <li>Red vs Blue attack-defense scenarios</li>
+            <li>Setup of vulnerable environments (DVWA, OWASP Juice Shop)</li>
+          </ul>
+        </li>
+        <li><strong>🧰 Utilities:</strong>
+          <ul>
+            <li>Central dashboard</li>
+            <li>System/network info tools</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>If you have questions, feedback, or suggestions, feel free to reach out:</p>
+      <ul>
+        <li>Email: praneeth.cyber@redbluebox.com</li>
+        <li>GitHub: <a href="https://github.com/praneethmadishetty" target="_blank">github.com/praneethmadishetty</a></li>
+        <li>Location: Hyderabad, India</li>
+      </ul>
+    </section>
+
+    <section id="help">
+      <h2>Help</h2>
+      <p>Need help using RedBlueBox?</p>
+      <ul>
+        <li>📖 Documentation (coming soon)</li>
+        <li>👨‍💻 Setup Guide: Easy step-by-step deployment</li>
+        <li>📂 FAQs: Common issues and how to resolve them</li>
+        <li>🛠️ Support: Email us or create an issue on GitHub</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 RedBlueBox | Built by Praneeth</p>
+  </footer>
+
+</body>
+</html>

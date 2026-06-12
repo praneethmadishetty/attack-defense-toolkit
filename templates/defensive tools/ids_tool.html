@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Intrusion Detection System (IDS) Tool</title>
+  <style>
+  body {
+    background-color: #121212;
+    color: #4da6ff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  header {
+    background-color: #1b1b1b;
+    width: 100%;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(77, 166, 255, 0.4);
+  }
+
+  h2 {
+    margin: 0;
+    color: #4da6ff;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px #4da6ff;
+  }
+
+  main {
+    padding: 2rem;
+    width: 90%;
+    max-width: 700px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  input[type="text"] {
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    border-radius: 4px;
+    border: 1px solid #4da6ff;
+    background-color: #1b1b1b;
+    color: #4da6ff;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+
+    input {
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    border-radius: 4px;
+    border: 1px solid #4da6ff;
+    background-color: #1b1b1b;
+    color: #4da6ff;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #1a8cff;
+    background-color: #2b2b2b;
+  }
+
+  button {
+    background-color: #4da6ff;
+    color: #121212;
+    font-weight: bold;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #4da6ff66;
+    width: 105%;
+  }
+
+  button:hover {
+    background-color: #1a8cff;
+    box-shadow: 0 0 15px #1a8cffaa;
+  }
+
+  pre {
+    background-color: #1b1b1b;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.9rem;
+    max-height: 400px;
+    border: 1px solid #4da6ff;
+    color: #99ccff;
+    text-shadow: 0 0 2px #4da6ff;
+  }
+
+  select {
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    border-radius: 4px;
+    border: 1px solid #4da6ff;
+    background-color: #1b1b1b;
+    color: #4da6ff;
+    width: 104.5%;
+    transition: all 0.3s ease;
+  }
+</style>
+
+</head>
+<body>
+  <h2>Intrusion Detection System (IDS) Tool</h2>
+  <main>
+    <form method="post" action="/ids_tool">
+      <input type="text" id="interface" name="interface" placeholder="Network Interface (e.g., Wi-Fi)" required
+             value="{{ interface if interface else '' }}" />
+
+      <input type="number" id="threshold" name="threshold" min="1" max="1000" placeholder="Alert Threshold (e.g., 10)" required
+             value="{{ threshold if threshold else 10 }}" />
+
+      <select id="detection_type" name="detection_type" required>
+        <option value="" disabled selected>Detection Type</option>
+        <option value="signature" {% if detection_type=='signature' %}selected{% endif %}>Signature-Based</option>
+        <option value="anomaly" {% if detection_type=='anomaly' %}selected{% endif %}>Anomaly-Based</option>
+      </select>
+
+      <input type="text" id="logfile" name="logfile" placeholder="Log File Path (e.g., /var/log/ids.log)" required
+             value="{{ logfile if logfile else '' }}" />
+
+      <input type="number" id="duration" name="duration" min="10" max="3600" placeholder="Monitoring Duration (seconds)" required
+             value="{{ duration if duration else 60 }}" />
+
+      <button type="submit">Start IDS</button>
+    </form>
+
+    {% if alert_count is defined %}
+      <h2>IDS Monitoring Results</h2>
+      <p>Interface: {{ interface }}</p>
+      <p>Duration: {{ duration }} seconds</p>
+      <p>Detection Type: {{ detection_type }}</p>
+      <p>Alert Threshold: {{ threshold }}</p>
+      <p>Log File: {{ logfile }}</p>
+      <h3>Alerts Detected ({{ alert_count }}):</h3>
+      {% if alert_count > 0 %}
+        <ul>
+        {% for alert in alerts %}
+          <li>{{ alert }}</li>
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p>No alerts detected during monitoring period.</p>
+      {% endif %}
+    {% endif %}
+  </main>
+</body>
+</html>

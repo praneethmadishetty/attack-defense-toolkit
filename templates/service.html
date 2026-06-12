@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RedBlueBox - Main Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px auto;
+    }
+
+.toggle-container {
+  width: 240px; /* Enough space for both "DARK" and "LIGHT" text */
+  height: 50px;
+  background-color: black;
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+
+
+.toggle-slider {
+  position: absolute;
+  height: 100%;
+  width: 120px;
+  background-color: red;
+  border-radius: 999px;
+  top: 0;
+  left: 0;
+  transition: left 0.4s ease;
+  z-index: 0;
+}
+
+
+.toggle-slider.active {
+  left: 120px; /* 240 - 120 - small gap for border */
+}
+
+
+    .toggle-text {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      /* padding: 0 14px; */
+      position: relative;
+      z-index: 1;
+    }
+
+    .toggle-text span {
+      flex: 1;
+      text-align: center;
+    }
+
+    .defensive-mode .toggle-slider {
+      left: 120px;
+      background-color: blue;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      padding: 40px;
+      justify-items: center;
+    }
+
+    .tool-card {
+      background-color: transparent;
+      border: 3px solid;
+      padding: 10px;
+      text-align: center;
+      border-radius: 10px;
+      transition: transform 0.3s, border-color 0.3s;
+      width: 200px;
+    }
+
+    .tool-card img {
+      width: 100px;
+      height: 100px;
+    }
+
+    .tool-card:hover {
+      transform: scale(1.10);
+      cursor: pointer;
+    }
+
+    /* Modes */
+    body.attacking {
+      background-image: url('/static/redbackground2.jpg');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: 100% 100%;
+      color: white;
+    }
+
+    body.attacking .tool-card {
+      border-color: #cc0000;
+    }
+
+    body.attacking .tool-card:hover {
+      border-color: #ff1a1a;
+    }
+
+    body.defensive {
+      background-image: url('/static/bluebackground.avif');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: 100% 100%;
+      color: white;
+    }
+
+    body.defensive .tool-card {
+      border-color: #0055cc;
+    }
+
+    body.defensive .tool-card:hover {
+      border-color: #3399ff;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+    }
+
+    .profile-container {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.profile-btn {
+  width: 40px;
+  height: 40px;
+  background-color: #444;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  display: none;
+  width: 140px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px;
+  color: black;
+  text-decoration: none;
+}
+
+.dropdown a:hover {
+  background-color: #f2f2f2;
+}
+
+
+  </style>
+</head>
+<body class="attacking">
+  <!-- Profile Circle Button with Logout -->
+<div class="profile-container">
+  <button class="profile-btn" onclick="toggleDropdown()">👤</button>
+  <div class="dropdown" id="profileDropdown">
+    <a href="/mainpage">Logout</a>
+  </div>
+</div>
+
+  <!-- Mode Switch -->
+  <div class="mode-switch">
+    <div class="toggle-container" onclick="toggleMode()">
+      <div class="toggle-slider"></div>
+      <div class="toggle-text">
+        <span id="nav-span-attacking">Attacking</span>
+        <span id="nav-span-defensive">Defensive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attacking Tools Grid -->
+  <div id="attacking-tools" class="tool-grid">
+    <a href="/info_tool" target="_blank"><div class="tool-card"><img src="/static/registrationinfo.png"><p>Get Registration Information</p></div></a>
+    <a href="/emailscraper_tool" target="_blank"><div class="tool-card"><img src="/static/emailscraper.png"><p>Email Scraper</p></div></a>
+    <a href="/portscanner_tool" target="_blank"><div class="tool-card"><img src="/static/portscanner.png"><p>Port Scanner</p></div></a>
+    <a href="/httpheader_tool" target="_blank"><div class="tool-card"><img src="/static/serverheadercheck.png"><p>http header Analyzer tool</p></div></a>
+    <a href="/bruteforcer_tool" target="_blank"><div class="tool-card"><img src="/static/bruteforcer.png"><p>Bruteforcer</p></div></a>
+    <a href="/dirdiscovery_tool" target="_blank"><div class="tool-card"><img src="/static/directory.webp"><p>Hidden Directory Discovery</p></div></a>
+    <!-- <a href="/createown_tool" target="_blank"><div class="tool-card"><img src="/static/addyours.png"><p>Add Your Own Tool</p></div> -->
+  </div></a>
+
+  <!-- Defensive Tools Grid (Hidden Initially) -->
+  <div id="defensive-tools" class="tool-grid" style="display: none;">
+    <a href="/ids_tool" target="_blank"><div class="tool-card"><img src="/static/idstool.png"><p>IDS</p></div></a>
+    <a href="/firewall_tool" target="_blank"><div class="tool-card"><img src="/static/firewall.png"><p>Generate Firewall Rule</p></div></a>
+    <a href="/logmonitor_tool" target="_blank"><div class="tool-card"><img src="/static/logmonitoring.png"><p>Log monitoring</p></div></a>
+    <a href="/fileintegrity_tool" target="_blank"><div class="tool-card"><img src="/static/fileintegrity.png"><p>File Integrity</p></div></a>
+    <a href="/securityscanner_tool" target="_blank"><div class="tool-card"><img src="/static/secscanner.png"><p>Security Scanner</p></div></a>
+    <a href="/usermonitor_tool" target="_blank"><div class="tool-card"><img src="/static/userintegrity.png"><p>User Behaviour Analytics</p></div></a>
+    <!-- <a href="/createnew_tool" target="_blank"><div class="tool-card"><img src="/static/addyours.png"><p>Add Your Own Tool</p></div> -->
+  </div></a>
+
+  <!-- Toggle Script -->
+  <script>
+    function toggleMode() {
+      const body = document.body;
+      const attackingTools = document.getElementById('attacking-tools');
+      const defensiveTools = document.getElementById('defensive-tools');
+      const container = document.querySelector('.toggle-container');
+
+      if (body.classList.contains('attacking')) {
+        body.classList.remove('attacking');
+        body.classList.add('defensive');
+        attackingTools.style.display = 'none';
+        defensiveTools.style.display = 'grid';
+        container.classList.add('defensive-mode');
+      } else {
+        body.classList.remove('defensive');
+        body.classList.add('attacking');
+        defensiveTools.style.display = 'none';
+        attackingTools.style.display = 'grid';
+        container.classList.remove('defensive-mode');
+      }
+    }
+
+    function toggleDropdown() {
+  const dropdown = document.getElementById('profileDropdown');
+  dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+}
+
+// Close dropdown if clicked outside
+window.onclick = function(event) {
+  if (!event.target.matches('.profile-btn')) {
+    const dropdown = document.getElementById('profileDropdown');
+    if (dropdown) dropdown.style.display = 'none';
+  }
+};
+
+  </script>
+</body>
+</html>

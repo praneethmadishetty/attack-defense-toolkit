@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Firewall Management Tool</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #4c9dff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #1b1b1b;
+      width: 100%;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(76, 157, 255, 0.4);
+    }
+
+    h2 {
+      margin: 0;
+      color: #4c9dff;
+      text-shadow: 0 0 4px #4c9dff;
+    }
+
+    main {
+      padding: 2rem;
+      width: 90%;
+      max-width: 700px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input, select {
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      border-radius: 4px;
+      border: 1px solid #4c9dff;
+      background-color: #1b1b1b;
+      color: #4c9dff;
+      width: 100%;
+    }
+
+    input::placeholder, select {
+      color: grey;
+    }
+
+    button {
+      background-color: #4da6ff;
+      color: #121212;
+      font-weight: bold;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px #4da6ff66;
+    }
+
+    button:hover {
+      overflow:visible;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Firewall Rule Generator</h2>
+  </header>
+  <main>
+    <form method="POST" action="/generate_firewall_rules">
+      <input type="text" name="platform" placeholder="Platform (windows/linux/mac)" required />
+      <input type="text" name="port" placeholder="Port Number (e.g., 80)" required />
+      <input type="text" name="protocol" placeholder="Protocol (e.g., tcp/udp)" required />
+      <select name="action" required>
+        <option value="allow">Allow</option>
+        <option value="deny">Deny</option>
+      </select>
+      <button type="submit">Generate Rules</button>
+    </form>
+  </main>
+</body>
+</html>
